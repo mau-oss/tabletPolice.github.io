@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TEST</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Share Tech Mono', monospace;
+      background-color: #0b0f1a;
+      color: #e0e0e0;
+    }
+
+    /* Login Panel */
+    .login-panel {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('poli3.png') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .login-box {
+      background-color: rgba(0,0,0,0.8);
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px #00b4ff;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #00b4ff;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background-color: #1f2937;
+      color: #fff;
+    }
+
+    .login-box button {
+      padding: 10px 20px;
+      background-color: #00b4ff;
+      border: none;
+      border-radius: 5px;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(to bottom, #111827, #1f2937);
+      padding-top: 20px;
+      height: 100vh;
+      position: fixed;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+      display: none;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00b4ff;
+      font-size: 22px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 15px 20px;
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: background 0.3s;
+      border-bottom: 1px solid #2c3e50;
+    }
+
+    .sidebar a:hover {
+      background-color: #00b4ff;
+      color: #000;
+    }
+
+    .sidebar a i {
+      margin-right: 10px;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 260px;
+      padding: 30px;
+      display: none;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h1 {
+      color: #00b4ff;
+      border-bottom: 2px solid #00b4ff;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Panel -->
+  <div class="login-panel" id="loginPanel">
+    <div class="login-box">
+      <h2>🔐 Acceso Central LSPD</h2>
+      <input type="text" placeholder="Usuario" id="user">
+      <input type="password" placeholder="Contraseña" id="pass">
+      <button onclick="login()">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2><i class="fas fa-shield-alt"></i> CENTRAL LSPD</h2>
+    <a href="#" onclick="showSection('inicio')"><i class="fas fa-home"></i> Inicio</a>
+    <a href="#" onclick="showSection('CuerpoP')"><i class="fas fa-file-alt"></i> Cuerpo Policial</a>
+    <a href="#" onclick="showSection('RTD')"><i class="fas fa-user-shield"></i> RTD</a>
+    <a href="#" onclick="showSection('SRU')"><i class="fas fa-car-crash"></i> SRU</a>
+    <a href="#" onclick="showSection('SWAT')"><i class="fas fa-gun"></i> SWAT</a>
+    <a href="#" onclick="showSection('DB')"><i class="fas fa-folder-open"></i> DB</a>
+    <a href="#" onclick="showSection('contacto')"><i class="fas fa-phone-alt"></i> Contacto</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main" id="mainContent">
+    <div id="inicio" class="section active">
+      <h1>Bienvenido a la Central Policial</h1>
+      <p>Panel de control para gestión de recursos, personal y operaciones.</p>
+    </div>
+    <div id="CuerpoP" class="section">
+      <h1>📄 Reportes</h1>
+      <p>Listado de incidentes, patrullajes y operaciones recientes.</p>
+    </div>
+    <div id="RTD" class="section">
+      <h1>👮 Recruiting Team Division</h1>
+      <p>Oficiales activos, rangos, asignaciones y turnos.</p>
+    </div>
+    <div id="SRU" class="section">
+      <h1>🚓 Street Racing Unit</h1>
+      <p>Estado de patrullas, unidades especiales y mantenimiento.</p>
+    </div>
+    <div id="SWAT" class="section">
+      <h1>🔫 Special Weapons and Tactics</h1>
+      <p>Inventario de armas, municiones, permisos y control de acceso.</p>
+    </div>
+    <div id="DB" class="section">
+      <h1>📁 Detective Bureau</h1>
+      <p>Investigaciones en curso, evidencias recolectadas y responsables.</p>
+    </div>
+    <div id="contacto" class="section">
+      <h1>📞 Contacto</h1>
+      <p>Emergencias, soporte técnico y líneas internas.</p>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById('user').value;
+      const pass = document.getElementById('pass').value;
+      if (user === 'admin' && pass === '12345') {
+        document.getElementById('loginPanel').style.display = 'none';
+        document.getElementById('sidebar').style.display = 'block';
+        document.getElementById('mainContent').style.display = 'block';
+      } else {
+        alert('Credenciales incorrectas');
+      }
+    }
+
+    function showSection(id) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
